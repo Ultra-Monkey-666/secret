@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Project</title>
+    <script src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">     
+    </script>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-color: black;
+        }
+        tr {
+            border-bottom: 1px solid rgb(15, 14, 14);
+        }
+        td {
+            padding: 0.5rem;
+            text-align: left;
+            border: 1px solid rgb(15, 14, 14);
+        }
+        th {
+            background-color: lightgrey;
+        }
+        .hidden{
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>🥷罪罚栋梁·Club</h1>
+
+    <!-- Login Form -->
+     <div id = 'login-section'>
+        <p>Enter your QSI email to access ninja reality</p>
+        <input type='email' id='email-input' placeholder='Email'>
+        <button onclick = 'checkAccess()' id='login-button'>Submit</button>
+        <div class='error' id='error-message'></div>
+     </div>
+
+     <!-- Ninja Reality Section (Hidden by default)-->
+      <div id='secret-section' class='hidden'>
+        <div class = 'success'>✅《罪罚》Access granted!</div>
+        <h2>Ninja·Dark REALITY</h2>
+        <table id = 'secret-table'>
+            <thead>
+                <tr>
+                    <th>虚实转换术</th>
+                    <th>忍者·黑暗真实</th>
+                </tr>
+                <tr>
+                    <td>Portfolio</td>
+                    <td>罪罚罪罚罪罚罪罚罪罚罪罚罪罚</td>
+                </tr>
+                <tr>
+                    <td>Grocery List</td>
+                    <td>Three Kingdom=dark·reality!!!</td>
+                </tr>
+                <tr>
+                    <td>Quiz Game</td>
+                    <td>In Progress</td>
+                </tr>
+            </thead>
+        </table>
+        
+      </div>
+
+      <script>
+        //Initialize Supabase
+        const SUPABASE_URL = 'https://epimndsosywzsglneuwk.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwaW1uZHNvc3l3enNnbG5ldXdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1MTQyMjUsImV4cCI6MjA3OTA5MDIyNX0.B-sPwb27wNR4_t4fQRU9YefuyQffGH1rBcyTYyguczM';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        async function checkAccess() {
+            const email = document.getElementById ('email-input').value.trim();
+            const errorEl = document.getElementById('error-message');
+            const secretSection = document.getElementById('secret-section');
+
+            if(!email || !email.includes('@')) {
+                errorEl.textContent = 'Please enter a valid email';
+                secretSection.classList.add('hidden');
+                return;
+            }
+
+            const{data, error} = await supabase
+                .from('members')
+                .select('email')
+                .eq('email', email)
+                .single();//return one row
+
+  
+            if(error || !data) {
+                errorEl.textContent = 'Access denied. You are not in a secret club.';
+
+            }
+            else {
+                errorEl.textContent = '';
+                secretSection.classList.remove('hidden');
+            }
+
+
+        }
+
+      </script>
+</body>
+</html>
